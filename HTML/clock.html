@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100dvh;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color:royalblue;
+        }
+
+        .clock {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 25rem;
+            height: 10rem;
+            background-color: black;
+            border-radius: 10px;
+            border: 2px solid white;
+            box-shadow: 0px 0px 5px black;
+            color: white;
+        }
+
+        .time {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clock">
+        <div class="time">
+            <span id="hrs"></span>
+            <span id="mins"></span>
+            <span id="secs"></span>
+        </div>
+    </div>
+
+    <script>
+        let hrs = document.getElementById("hrs");
+        let mins = document.getElementById("mins");
+        let secs = document.getElementById("secs");
+
+        setInterval(cbf, 1000);
+
+        function cbf() {
+            let currentTime = new Date();
+
+            let hh = currentTime.getHours();
+            let mm = currentTime.getMinutes();
+            let ss = currentTime.getSeconds();
+
+            hrs.textContent = `${hh < 10 ? "0" : ""}${hh}:`;
+            mins.textContent = `${mm < 10 ? "0" : ""}${mm}:`;
+            secs.textContent = `${ss < 10 ? "0" : ""}${ss}`;
+        }
+
+        cbf();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+Ques1. What is DOM?
+Document Object Model- It is the Way JavaScript interacts with HTML elements on a webpage.
+
+Ques2. What are 5DOM Manipulation functions??
+createElement()
+appendChild()
+remove()
+setAttributes()
+textContent()
+
+
+Ques3. What is the meaning of asynchronous function?
+An asynchronous function is a function that does not stop the whole program while it is waiting for something to finish.
+
+
+Ques4.What is virtual DOM?
+Virtual DOM (Document Object Model) is a lightweight copy of the real DOM that is mainly used by React to make webpage updates faster.
+
+
+Ques5.How react responds fast to user action?
+React responds quickly because it doesn't update the entire webpage every time something changes.

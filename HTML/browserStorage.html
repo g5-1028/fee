@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Student Names</h2>
+    <ul id="StudentList"></ul>
+
+    <script>
+        const Students=[
+            {
+            id:1,
+            name:"Raj",
+            course:"Javascript",
+            marks:85,
+            },
+        {
+            id:2,
+            name:"Ravi",
+            course:"Python",
+            marks:90,
+            },
+        {
+            id:3,
+            name:"Raja",
+            course:"Java",
+            marks:80,
+            }
+        ];
+
+        localStorage.setItem("Students",JSON.stringify(Students));
+
+        const data =localStorage.getItem("Students");
+
+        const studentData = JSON.parse(data);
+
+        const studentList = document.getElementById("StudentList");
+
+        studentData.forEach((student)=>{
+            const li = document.createElement("li");
+            li.textContent = student.name + " - " + student.course + " - " + student.marks;
+            studentList.appendChild(li);
+        });
+    </script>
+</body>
+</html>

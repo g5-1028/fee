@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        header {
+            background-color: darkblue;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            left: 0;
+        }
+        footer{
+            background-color: darkblue;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            left: 0;
+        }
+        input{
+            display: flex;
+            width: 100%;
+            margin-bottom: 0.5rem;
+            padding: 3px 10px;
+            height: 2rem;
+        }
+        button{
+            padding: 3px 10px;
+            cursor: pointer;
+        }
+        .fcy{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            border: 1px solid black;
+        }
+        .box{
+            height: 60vh;
+            width: 60vh;
+            background-color:antiquewhite;
+            display: flex;
+            justify-content:center;
+            align-items: center;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>Header</header>
+    <main class="fcy">
+        <section class="box">
+            <form id="form1" class="card w" style="padding: 2rem">
+                <h3 style="text-align:center; margin-bottom: 1rem;">Myself</h3>
+
+                <label style="font-style: italic;">Name:</label><br>
+                <input type="text" id="studentName" placeholder="Enter your name">
+
+                <label style="font-style: italic;">Group:</label><br>
+                <input type="text" id="rollNumber" placeholder="Enter your group">
+
+                <label style="font-style: italic;">Id</label><br>
+                <input type="text" id="section" placeholder="Enter your Id">
+
+                <label style="font-style: italic;">Email:</label><br>
+                <input type="text" id="email" placeholder="Enter your Email">
+
+                <button type="submit" style="border-radius: 5px;">Submit</button>
+
+                <div id="display"></div>
+            </form>
+        </section>
+    </main>
+    <footer>Footer</footer>
+    <script>
+        let form1 = document.querySelector("#form1");
+
+        let section = document.querySelector("#section");
+        let rollno = document.querySelector("#rollNumber");
+        let name = document.querySelector("#studentName");
+        let email = document.querySelector("#email");
+
+        let display = document.querySelector("#display");
+        form1.addEventListener("submit", cbf);
+        function cbf(e) {
+            e.preventDefault();
+            if (
+                name.value.trim() === "" ||
+                rollno.value.trim() === "" ||
+                section.value.trim() === "" ||
+                email.value.trim() === ""
+            )
+            {
+                alert("Please provide complete details");
+            }
+            else {
+                display.textContent = `Stamp :
+                ${section.value}_
+                ${rollno.value}_
+                ${name.value}`;
+                localStorage.setItem("section", section.value);
+                localStorage.setItem("rollNumber", rollno.value);
+                localStorage.setItem("studentName", name.value);
+                localStorage.setItem("email", email.value);
+                alert("Data stored successfully");
+                form1.reset();
+            }
+            section.addEventListener("focus", cbf2);
+            function cbf2() {
+                display.textContent = "";
+            }
+        }
+    </script>
+
+</body>
+</html>
